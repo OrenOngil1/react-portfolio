@@ -1,0 +1,36 @@
+.contact {
+    background: var(--color-ink);
+    color: white;
+    text-align: center;
+    padding: 3rem 1.5rem;
+}
+
+.contact-title {
+    margin: 0 0 0.5rem;
+    font-size: 2rem;
+}
+
+.contact-blurb {
+    margin: 0 0 1.5rem;
+    opacity: 0.85;
+}
+
+.contact-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.contact-list a {
+    color: var(--color-accent);
+    text-decoration: none;
+}
+
+.contact-list a:hover,
+.contact-list a:focus {
+    text-decoration: underline;
+}

@@ -1,0 +1,58 @@
+.projects {
+    padding: 4rem 1.5rem;
+    background: var(--color-surface-muted);
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+.project-title {
+    margin: 0 0 0.75rem;
+    color: var(--color-ink);
+}
+
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+}
+
+.project-tech li {
+    background: var(--color-surface-muted);
+    color: var(--color-text-soft);
+    border-radius: 999px;
+    padding: 0.15rem 0.7rem;
+    font-size: 0.8rem;
+}
+
+.project-description {
+    margin: 0 0 1rem;
+    flex-grow: 1;
+}
+
+.project-link {
+    color: var(--color-accent);
+    font-weight: bold;
+    text-decoration: none;
+    align-self: flex-start;
+}
+
+.project-link:hover,
+.project-link:focus {
+    text-decoration: underline;
+}

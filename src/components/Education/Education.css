@@ -1,0 +1,67 @@
+.education {
+    padding: 3rem 1.5rem;
+    background: var(--color-surface-muted);
+}
+
+.education .section-title {
+    margin-bottom: 1.5rem;
+}
+
+.education-detail {
+    text-align: center;
+}
+
+.education-degree {
+    margin: 0 0 0.25rem;
+    font-size: 1.25rem;
+    color: var(--color-ink);
+}
+
+/* Inline facts, separated by dots that drop away when the line wraps. */
+.education-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    color: var(--color-text-soft);
+}
+
+.education-meta li + li::before {
+    content: '·';
+    margin: 0 0.6rem;
+}
+
+.education-coursework {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 0.75rem;
+}
+
+.education-coursework-label {
+    color: var(--color-text-soft);
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.education-coursework-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.education-coursework-list li {
+    background: var(--color-surface);
+    color: var(--color-text-soft);
+    border-radius: 999px;
+    padding: 0.2rem 0.75rem;
+    font-size: 0.85rem;
+}

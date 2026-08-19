@@ -1,38 +1,34 @@
-.App {
+:root {
+  --color-ink: #2c3e50;
+  --color-accent: #3498db;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f4f4f4;
+  --color-text: #333333;
+  --color-text-soft: #5a6b7b;
+  --layout-width: 960px;
+  --radius: 8px;
+  --shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+body {
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+/* Every section shares one column width so the page reads as a single spine. */
+.section-inner {
+  max-width: var(--layout-width);
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 2rem;
   text-align: center;
+  margin: 0 0 2.5rem;
+  color: var(--color-ink);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Offsets anchor jumps by the sticky navbar's height. */
+section[id] {
+  scroll-margin-top: 4rem;
 }

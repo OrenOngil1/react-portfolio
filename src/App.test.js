@@ -1,8 +1,17 @@
 import { render, screen } from '@testing-library/react';
+import { readdir } from 'fs/promises'
+import { join } from 'path'
 import App from './App';
 
-test('renders learn react link', () => {
+
+const getSubDirectories = async (directory) =>
+  (await readdir(directory, { withFileTypes: true }))
+    .filter(entry => entry.isDirectory())
+    .map(entry => entry.name)
+
+test('renders all components', async () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  const expected = await getSubDirectories(join(__dirname, 'components'));
+  const rendered = screen.queryAllByTestId(/./).map(element => element.dataset.testid);
+  expect(rendered).toEqual(expect.arrayContaining(expected));
 });
