@@ -1,4 +1,3 @@
-import React from 'react';
 import './Navbar.css';
 
 const sections = ['Projects', 'Skills', 'Education', 'Contact'];

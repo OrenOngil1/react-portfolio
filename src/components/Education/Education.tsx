@@ -1,4 +1,3 @@
-import React from 'react';
 import './Education.css';
 
 const coursework = [
@@ -19,7 +18,7 @@ const Education = () => {
                     <ul className="education-meta">
                         <li>Ben-Gurion University of the Negev</li>
                         <li>2023–2026</li>
-                        <li>GPA 85.3/100</li>
+                        <li>GPA 85.8/100</li>
                     </ul>
                     <div className="education-coursework">
                         <span className="education-coursework-label">Selected coursework</span>
