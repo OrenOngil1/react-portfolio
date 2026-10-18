@@ -2,7 +2,7 @@ import './Hero.css';
 
 const Hero = () => {
     return (
-        <section data-testid="Hero" className="hero">
+        <section className="hero">
             <div className="section-inner">
                 <img
                     src="/profile.jpg"

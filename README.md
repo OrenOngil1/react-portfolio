@@ -6,13 +6,15 @@ My portfolio site - projects, technical background, and contact details.
 
 ## Stack
 
-React 19 and plain CSS, in TypeScript, built with Vite. Linted with oxlint.
+React 19 and plain CSS, in TypeScript, built with Vite. Linted with oxlint. Tested with
+Vitest and Testing Library in jsdom.
 
 ## Running locally
 
 ```bash
 npm install
 npm run dev      # http://localhost:5173
+npm test         # vitest in watch mode; `npx vitest run` for a single pass
 npm run lint     # oxlint
 npm run build    # tsc -b && vite build, output in dist/
 npm run preview  # serve the production build locally
@@ -28,41 +30,42 @@ checks nothing and exits clean. Build mode (`-b`) is what walks the references. 
 
 ```
 src/
-  main.tsx          entry point — mounts App into #root
-  App.tsx           composition root — renders each section in order
-  App.css           shared design tokens (color, width, radius, shadow)
+  main.tsx          entry point - mounts App into #root
+  App.tsx           composition root - renders each section inside ThemeProvider
+  ThemeContext.tsx  theme state - picks the initial theme, applies it to <html>
+  App.css           design tokens (color, width, radius, shadow) for both themes
   index.css         font stack
   components/
-    Navbar/ Hero/ Projects/ Skills/ Education/ Contact/
+    Navbar/ Hero/ Projects/ Skills/ Education/ Contact/ ThemeToggle/
+tests/              Vitest suites
+setupVitest.ts      registers the jest-dom matchers
 ```
 
-One folder per component, each holding its own `.tsx` and `.css`. Every component's root
-element carries a `data-testid` matching its folder name.
+One folder per component, each holding its own `.tsx` and `.css`.
 
 Content that repeats - the project cards, skill groups, coursework - is defined as an
 array at the top of its component and rendered with `map`, so adding an entry is a data
 change rather than a block of copy-pasted JSX.
 
+## Theme
+
+The site follows the OS colour preference (`prefers-color-scheme`) until the visitor uses
+the toggle. From then on their choice is saved in `localStorage` and takes priority.
+Nothing is saved before that click, so a visitor who never chose keeps following their OS.
+
 ## Tests
 
-**There are currently none.** `src/App.test.js` ran under Create React App's bundled
-Jest, which went away with `react-scripts`; a Vitest setup hasn't been wired up yet.
+- `tests/ThemeToggle.test.tsx` - how the initial theme is chosen (stored choice vs. OS
+  preference) and what a click changes: the toggle state, `data-theme` on `<html>`, and
+  the saved choice.
+- `tests/App.test.tsx` - every in-page `#anchor` link points at an element that exists.
 
-The old test is still in history and worth restoring - it read the subdirectory names of
-`src/components` from disk and asserted each appeared in the rendered output, making the
-filesystem the source of truth. Creating a component folder and forgetting to wire it
-into `App.tsx` failed the suite, which is the easiest mistake to make here and the
-hardest to notice by eye.
+jsdom doesn't implement `matchMedia`, so each test stubs it with `vi.stubGlobal`.
 
-```bash
-git show a378fe2:src/App.test.js
-```
+## CI and deployment
 
-Restoring it needs `vitest` and `jsdom` installed, `"node"` added to the `types` array in
-`tsconfig.app.json` (it imports `fs/promises`, and setting `types` explicitly disables
-TypeScript's default auto-inclusion of `@types/*`), and its `__dirname` replaced with
-`fileURLToPath(new URL('.', import.meta.url))`, which does not exist under ESM.
-
-## Deployment
+GitHub Actions runs the build and the test suite on every push
+(`.github/workflows/ci.yml`).
 
 Cloudflare Pages builds from `main` on every push (`npm run build`, output in `dist/`).
+It deploys independently of CI, so a failing CI run does not block a deploy.

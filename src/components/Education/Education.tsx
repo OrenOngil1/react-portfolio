@@ -10,14 +10,14 @@ const coursework = [
 
 const Education = () => {
     return (
-        <section data-testid="Education" id="education" className="education">
+        <section id="education" className="education">
             <div className="section-inner">
                 <h2 className="section-title">Education</h2>
                 <div className="education-detail">
                     <h3 className="education-degree">B.Sc. in Computer Science</h3>
                     <ul className="education-meta">
                         <li>Ben-Gurion University of the Negev</li>
-                        <li>2023–2026</li>
+                        <li>2023-2026</li>
                         <li>GPA 85.8/100</li>
                     </ul>
                     <div className="education-coursework">

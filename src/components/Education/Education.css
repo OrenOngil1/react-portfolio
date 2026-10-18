@@ -14,7 +14,7 @@
 .education-degree {
     margin: 0 0 0.25rem;
     font-size: 1.25rem;
-    color: var(--color-ink);
+    color: var(--color-heading);
 }
 
 /* Inline facts, separated by dots that drop away when the line wraps. */

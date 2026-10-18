@@ -20,7 +20,7 @@
 
 .project-title {
     margin: 0 0 0.75rem;
-    color: var(--color-ink);
+    color: var(--color-heading);
 }
 
 .project-tech {
@@ -46,7 +46,7 @@
 }
 
 .project-link {
-    color: var(--color-accent);
+    color: var(--color-link);
     font-weight: bold;
     text-decoration: none;
     align-self: flex-start;

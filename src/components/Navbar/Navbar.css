@@ -1,7 +1,9 @@
 .navbar {
-    background: var(--color-ink);
-    color: white;
-    padding: 1rem 1.5rem;
+    --navbar-gutter: 1.5rem;
+    
+    background: var(--color-brand-surface);
+    color: var(--color-on-brand);
+    padding: 1rem var(--navbar-gutter);
     position: sticky;
     top: 0;
     z-index: 10;
@@ -11,7 +13,6 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
     gap: 0.5rem 1.5rem;
 }
 
@@ -25,12 +26,19 @@
     flex-wrap: wrap;
     gap: 1.5rem;
     list-style: none;
-    margin: 0;
+    margin: 0 0 0 auto;
     padding: 0;
 }
 
+@media (max-width: 599px) {
+    .navbar-links {
+        order: 1;
+        flex-basis: 100%;
+    }
+}
+
 .navbar-links a {
-    color: white;
+    color: var(--color-on-brand);
     text-decoration: none;
     opacity: 0.85;
 }

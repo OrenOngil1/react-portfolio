@@ -1,16 +1,40 @@
 :root {
-  --color-ink: #2c3e50;
-  --color-accent: #3498db;
+  --color-brand-surface: #2c3e50;
+  --color-accent-surface: #2471a3;
+  --color-on-brand: #ffffff;
+  --color-link-on-brand: #8ecbf0;
+
+  --layout-width: 960px;
+  --radius: 8px;
+}
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
   --color-surface: #ffffff;
   --color-surface-muted: #f4f4f4;
   --color-text: #333333;
   --color-text-soft: #5a6b7b;
-  --layout-width: 960px;
-  --radius: 8px;
+  --color-heading: #2c3e50;
+  --color-link: #1f6391;
   --shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-surface: #1e222a;
+  --color-surface-muted: #15181e;
+  --color-text: #d6d9dd;
+  --color-text-soft: #9aa4b0;
+  --color-heading: #e8eaed;
+  --color-link: #8ecbf0;
+  --shadow: 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
 body {
+  background: var(--color-surface);
   color: var(--color-text);
   line-height: 1.6;
 }
@@ -25,7 +49,7 @@ body {
   font-size: 2rem;
   text-align: center;
   margin: 0 0 2.5rem;
-  color: var(--color-ink);
+  color: var(--color-heading);
 }
 
 /* Offsets anchor jumps by the sticky navbar's height. */

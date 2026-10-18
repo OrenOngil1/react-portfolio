@@ -1,0 +1,122 @@
+/* The icon shows the theme you will GET by clicking, not the one you are in:
+   a moon while light, a sun while dark. Everything keys off [aria-checked], the
+   same attribute that tells assistive tech the state, so the two cannot drift. */
+.theme-toggle {
+    --track-width: 4.5rem;      /* 72px */
+    --track-height: 2.5rem;     /* 40px */
+    --thumb-gap: 3px;
+
+    /* Light: white track, near-black thumb, white moon. */
+    --track-fill: #ffffff;
+    --thumb-fill: #15181e;
+    --icon-fill: var(--track-fill);
+
+    /* Without this the 1px borders sit outside the width and the thumb travel
+       below is off by 2px. */
+    box-sizing: border-box;
+    flex: none;                 /* the navbar is a flex row; don't get squashed */
+    position: relative;         /* the thumb is positioned against this */
+    /* Keeps it on the right when it wraps to a row of its own. No effect while
+       absolutely positioned: an auto margin only absorbs space when both left
+       and right are set, and only `right` is. */
+    margin-left: auto;
+    width: var(--track-width);
+    height: var(--track-height);
+    padding: 0;
+    border: 1px solid var(--color-on-brand);
+    border-radius: var(--track-height);
+    background: var(--track-fill);
+    cursor: pointer;
+    transition: background-color 150ms ease;
+}
+
+/* Out of the flex row, so the toggle reaches the page edge instead of the edge
+   of the centred column. Only above this width: 960px column + 48px of navbar
+   gutter + 96px either side (this toggle plus the row's 1.5rem gap) = 1200px.
+   Narrower than that there is no slack to escape into, and an out-of-flow toggle
+   is invisible to the row - the links run underneath it. In flow they can't.
+   .navbar is position: sticky, so it is already the containing block; its
+   padding is inside that box, so `right` has to name the gutter to match it. */
+@media (min-width: 1200px) {
+    .theme-toggle {
+        position: absolute;
+        right: var(--navbar-gutter);
+        top: 50%;
+        transform: translateY(-50%);
+    }
+}
+
+/* Dark: black track, off-white thumb, black sun. The icon needs no value of its
+   own - it follows the track to #000000, which is 17.4:1 on this thumb. */
+.theme-toggle[aria-checked="true"] {
+    --track-fill: #000000;
+    --thumb-fill: #e8eaed;
+}
+
+/* :focus-visible, not :focus - shown for keyboard navigation but not after a
+   mouse click, so the ring never lingers and there is no reason to remove it. */
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--color-on-brand);
+    outline-offset: 2px;
+}
+
+.theme-toggle__thumb {
+    position: absolute;
+    top: var(--thumb-gap);
+    left: var(--thumb-gap);
+    /* Track height, less the gap top and bottom, less the two 1px borders. */
+    width: calc(var(--track-height) - 2 * var(--thumb-gap) - 2px);
+    height: calc(var(--track-height) - 2 * var(--thumb-gap) - 2px);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--thumb-fill);
+    /* transform rather than left: moves the thumb without triggering layout. */
+    transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.theme-toggle[aria-checked="true"] .theme-toggle__thumb {
+    transform: translateX(calc(var(--track-width) - var(--track-height)));
+}
+
+.theme-toggle__icon {
+    width: 60%;
+    height: 60%;
+}
+
+/* Moon is a solid crescent; the sun is drawn with strokes plus a filled centre. */
+.theme-toggle__icon--moon {
+    fill: var(--icon-fill);
+}
+
+.theme-toggle__icon--sun {
+    fill: none;
+    stroke: var(--icon-fill);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.theme-toggle__icon--sun circle {
+    fill: transparent;
+    stroke-width: 2;
+    stroke: var(--icon-fill);
+}
+
+/* Only one icon is ever shown: moon while light, sun while dark. */
+.theme-toggle__icon--sun,
+.theme-toggle[aria-checked="true"] .theme-toggle__icon--moon {
+    display: none;
+}
+
+.theme-toggle[aria-checked="true"] .theme-toggle__icon--sun {
+    display: block;
+}
+
+/* Some people get motion sickness from animation and ask their OS to reduce it.
+   The toggle still works - only the movement is dropped. */
+@media (prefers-reduced-motion: reduce) {
+    .theme-toggle,
+    .theme-toggle__thumb {
+        transition: none;
+    }
+}

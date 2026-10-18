@@ -1,6 +1,17 @@
 import './Projects.css';
 
-const projects = [
+type Project = {
+    title: string;
+    tech: string[];
+    description: string;
+    link: string;
+};
+
+interface ProjectProps {
+    project: Project;
+}
+
+const projects: Project[] = [
     {
         title: 'Atlas Unveiled - Backend',
         tech: ['TypeScript', 'Node.js', 'Express', 'PostgreSQL/PostGIS', 'Drizzle ORM'],
@@ -32,27 +43,31 @@ const projects = [
     },
 ];
 
+const Project = ( { project }: Readonly<ProjectProps>) => {
+    return <article key={project.title} className="project-card">
+                <h3 className="project-title">{project.title}</h3>
+                <ul className="project-tech">
+                    {project.tech.map((item) => (
+                        <li key={item}>{item}</li>
+                    ))}
+                </ul>
+                <p className="project-description">{project.description}</p>
+                {project.link && (
+                    <a className="project-link" href={project.link}>
+                        View on GitHub
+                    </a>
+                )}
+        </article>;
+}
+
 const Projects = () => {
     return (
-        <section data-testid="Projects" id="projects" className="projects">
+        <section id="projects" className="projects">
             <div className="section-inner">
                 <h2 className="section-title">Projects</h2>
                 <div className="projects-grid">
                     {projects.map((project) => (
-                        <article key={project.title} className="project-card">
-                            <h3 className="project-title">{project.title}</h3>
-                            <ul className="project-tech">
-                                {project.tech.map((item) => (
-                                    <li key={item}>{item}</li>
-                                ))}
-                            </ul>
-                            <p className="project-description">{project.description}</p>
-                            {project.link && (
-                                <a className="project-link" href={project.link}>
-                                    View on GitHub
-                                </a>
-                            )}
-                        </article>
+                        <Project project={project} key={project.title} />
                     ))}
                 </div>
             </div>

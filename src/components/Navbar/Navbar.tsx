@@ -1,10 +1,11 @@
 import './Navbar.css';
+import ThemeToggle from '../ThemeToggle/ThemeToggle';
 
 const sections = ['Projects', 'Skills', 'Education', 'Contact'];
 
 const Navbar = () => {
     return (
-        <nav data-testid="Navbar" className="navbar">
+        <nav className="navbar">
             <div className="navbar-inner section-inner">
                 <span className="navbar-name">Oren Ongil</span>
                 <ul className="navbar-links">
@@ -14,6 +15,7 @@ const Navbar = () => {
                         </li>
                     ))}
                 </ul>
+                <ThemeToggle />
             </div>
         </nav>
     );

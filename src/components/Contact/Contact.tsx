@@ -2,7 +2,7 @@ import './Contact.css';
 
 const Contact = () => {
     return (
-        <footer data-testid="Contact" id="contact" className="contact">
+        <footer id="contact" className="contact">
             <div className="section-inner">
                 <h2 className="contact-title">Get in Touch</h2>
                 <p className="contact-blurb">

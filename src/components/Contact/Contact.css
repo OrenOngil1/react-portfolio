@@ -1,6 +1,6 @@
 .contact {
-    background: var(--color-ink);
-    color: white;
+    background: var(--color-brand-surface);
+    color: var(--color-on-brand);
     text-align: center;
     padding: 3rem 1.5rem;
 }
@@ -26,7 +26,7 @@
 }
 
 .contact-list a {
-    color: var(--color-accent);
+    color: var(--color-link-on-brand);
     text-decoration: none;
 }
 

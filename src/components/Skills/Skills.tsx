@@ -1,6 +1,11 @@
 import './Skills.css';
 
-const skillGroups = [
+type Skill = {
+    category: string;
+    items: string[];
+};
+
+const skillGroups: Skill[] = [
     {
         category: 'Programming',
         items: ['TypeScript', 'JavaScript', 'Python', 'Java', 'C++', 'C', 'C#'],
@@ -21,7 +26,7 @@ const skillGroups = [
 
 const Skills = () => {
     return (
-        <section data-testid="Skills" id="skills" className="skills">
+        <section id="skills" className="skills">
             <div className="section-inner">
                 <h2 className="section-title">Technical Knowledge</h2>
                 <div className="skills-grid">
