@@ -13,6 +13,16 @@ interface ProjectProps {
 
 const projects: Project[] = [
     {
+        title: 'BillBook',
+        tech: ['TypeScript', 'React', 'Node.js', 'Express', 'PostgreSQL', 'Prisma', 'Docker'],
+        description:
+            'A full-stack app for splitting group expenses and seeing who owes whom in each ' +
+            'currency. I built the Express API, the React client, and a shared package of zod ' +
+            'schemas that both sides validate against, with rotating refresh tokens, argon2 ' +
+            'password hashing, and a CI pipeline that tests and builds every push.',
+        link: 'https://github.com/OrenOngil1/BillBook',
+    },
+    {
         title: 'Atlas Unveiled - Backend',
         tech: ['TypeScript', 'Node.js', 'Express', 'PostgreSQL/PostGIS', 'Drizzle ORM'],
         description:

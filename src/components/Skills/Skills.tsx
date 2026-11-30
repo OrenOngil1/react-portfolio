@@ -12,7 +12,11 @@ const skillGroups: Skill[] = [
     },
     {
         category: 'Backend & Data',
-        items: ['Node.js', 'Express', 'REST APIs', 'SQL', 'PostgreSQL/PostGIS', 'Drizzle ORM'],
+        items: ['Node.js', 'Express', 'REST APIs', 'SQL', 'PostgreSQL/PostGIS', 'Prisma', 'Zod', 'Drizzle ORM'],
+    },
+    {
+        category: 'Frotnend',
+        items: ['React', 'React Router', 'TanStack Query', 'Redux Toolkit']
     },
     {
         category: 'Systems',
@@ -20,7 +24,7 @@ const skillGroups: Skill[] = [
     },
     {
         category: 'Tools & Fundamentals',
-        items: ['Git/GitHub', 'Postman', 'CMake', 'Claude Code', 'Data structures', 'Algorithms', 'OOP'],
+        items: ['Git/GitHub', 'Docker', 'Github Actions', 'Vitest', 'Postman', 'CMake', 'Claude Code', 'Data structures', 'Algorithms', 'OOP'],
     },
 ];
 
